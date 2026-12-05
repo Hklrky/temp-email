@@ -1,0 +1,49 @@
+# Temp Email — Aturan Apache (cPanel)
+DirectoryIndex index.html index.php
+Options -Indexes
+
+# Blokir file sensitif: konfigurasi, skema SQL, dokumentasi,
+# file kunci installer, dan cadangan.
+<FilesMatch "(^config\.php$|\.(sql|md|lock|bak|log)$)">
+  Require all denied
+</FilesMatch>
+<FilesMatch "^php/config\.php$">
+  Require all denied
+</FilesMatch>
+
+# Header keamanan.
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# Respons API PHP tidak boleh di-cache: status instalasi dan
+# isi kotak masuk harus selalu segar.
+<FilesMatch "^(api|admin-api)\.php$">
+  <IfModule mod_headers.c>
+    Header always set Cache-Control "no-store, no-cache, must-revalidate, max-age=0"
+    Header always set Pragma "no-cache"
+    Header always set Expires "0"
+  </IfModule>
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Blokir installer HANYA bila install.lock ada (sudah terinstal).
+  # Sebelum terinstal, /install/ harus dapat dibuka untuk wizard.
+  RewriteCond %{DOCUMENT_ROOT}/install.lock -f
+  RewriteRule ^install(/.*)?$ - [F,L]
+
+  # Konfigurasi dan skema tidak boleh diakses lewat URL apa pun.
+  RewriteRule ^php/config\.php$ - [F,L]
+  RewriteRule ^database(/.*)?$ - [F,L]
+  RewriteRule \.(sql|md|lock)$ - [F,L]
+
+  # Halaman tanpa akhiran .html (opsional, bila file-nya ada).
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+  RewriteRule ^(privacy|terms|help)/?$ $1.html [L]
+</IfModule>

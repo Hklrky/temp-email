@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Panel Admin — Temp Email</title>
+<link rel="stylesheet" href="css/style.css">
+<script src="js/theme.js"></script>
+<style>
+  *,*::before,*::after{box-sizing:border-box}
+  :root{
+    --a-bg:#f5f6fb;--a-surface:#ffffff;--a-surface2:#eef0f8;--a-text:#0f172a;
+    --a-muted:#64748b;--a-border:#e2e8f0;--a-accent:#6366f1;--a-accent2:#8b5cf6;
+    --a-danger:#e11d48;--a-ok:#059669;--a-warn:#d97706;--a-radius:18px;
+    --a-shadow:0 10px 30px rgba(15,23,42,.08);--a-shadow-sm:0 2px 10px rgba(15,23,42,.06);
+  }
+  [data-theme="dark"]{
+    --a-bg:#0b1020;--a-surface:#141b31;--a-surface2:#1c2542;--a-text:#e8ecf8;
+    --a-muted:#9aa7c7;--a-border:#263154;--a-shadow:0 10px 30px rgba(0,0,0,.45);
+    --a-shadow-sm:0 2px 10px rgba(0,0,0,.35);
+  }
+  html,body{margin:0;padding:0}
+  body{background:var(--a-bg);color:var(--a-text);
+    font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.55;-webkit-text-size-adjust:100%}
+  img,svg{max-width:100%}
+  button,input,select,textarea{font:inherit;color:inherit;min-width:0}
+  a{color:var(--a-accent)}
+  .hidden{display:none!important}
+
+  /* ---------- Login ---------- */
+  .a-login-wrap{position:relative;z-index:1;min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:20px 16px}
+  .a-login-card{width:100%;max-width:420px;background:var(--a-surface);border:1px solid var(--a-border);
+    border-radius:24px;box-shadow:var(--a-shadow);padding:34px 30px}
+  .a-logo{display:flex;align-items:center;gap:12px;margin-bottom:6px;flex-wrap:wrap}
+  .a-logo-mark{width:46px;height:46px;border-radius:14px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;
+    background:linear-gradient(135deg,var(--a-accent),var(--a-accent2));color:#fff;font-weight:800;font-size:20px}
+  .a-logo-name{font-size:22px;font-weight:800;letter-spacing:-.02em;overflow-wrap:anywhere}
+  .a-login-sub{color:var(--a-muted);margin:0 0 22px;font-size:14px}
+  .a-login-error{display:none;background:rgba(225,29,72,.1);color:var(--a-danger);border:1px solid rgba(225,29,72,.35);
+    border-radius:12px;padding:10px 14px;font-size:14px;margin-bottom:14px;overflow-wrap:anywhere}
+  .a-login-error.show{display:block}
+
+  /* ---------- Form umum ---------- */
+  .a-field{margin-bottom:16px;min-width:0}
+  .a-field label{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
+  .a-field .a-hint{color:var(--a-muted);font-size:12.5px;margin-top:5px}
+  .a-input,.a-select,.a-textarea{width:100%;max-width:100%;background:var(--a-surface);border:1px solid var(--a-border);
+    border-radius:12px;padding:11px 14px;font-size:15px;outline:none;transition:border-color .15s,box-shadow .15s}
+  .a-textarea{resize:vertical;min-height:84px}
+  .a-input:focus,.a-select:focus,.a-textarea:focus{border-color:var(--a-accent);
+    box-shadow:0 0 0 3px rgba(99,102,241,.18)}
+  .a-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:0 18px}
+  .a-check{display:flex;align-items:center;gap:10px;padding:11px 0;font-weight:600;font-size:14px;cursor:pointer;flex-wrap:wrap}
+  .a-check input{width:20px;height:20px;accent-color:var(--a-accent);flex:0 0 auto}
+  .a-color-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .a-color-row input[type="color"]{width:52px;height:44px;border:1px solid var(--a-border);border-radius:12px;
+    background:var(--a-surface);padding:4px;cursor:pointer;flex:0 0 auto}
+  .a-color-row .a-input{flex:1 1 120px}
+
+  .a-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid transparent;
+    border-radius:12px;padding:11px 20px;font-weight:700;font-size:14.5px;cursor:pointer;text-decoration:none;
+    transition:transform .12s,box-shadow .12s,background .15s;max-width:100%;overflow-wrap:anywhere}
+  .a-btn:active{transform:scale(.98)}
+  .a-btn[disabled]{opacity:.55;cursor:not-allowed}
+  .a-btn-primary{background:linear-gradient(135deg,var(--a-accent),var(--a-accent2));color:#fff;
+    box-shadow:0 8px 20px rgba(99,102,241,.35)}
+  .a-btn-primary:hover{box-shadow:0 10px 26px rgba(99,102,241,.45)}
+  .a-btn-ghost{background:var(--a-surface);border-color:var(--a-border);color:var(--a-text)}
+  .a-btn-ghost:hover{background:var(--a-surface2)}
+  .a-btn-danger{background:rgba(225,29,72,.1);color:var(--a-danger);border-color:rgba(225,29,72,.35)}
+  .a-btn-sm{padding:7px 14px;font-size:13px;border-radius:10px}
+  .a-btn-block{width:100%}
+  .a-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+
+  /* ---------- Layout panel ---------- */
+  .a-layout{position:relative;z-index:1;display:flex;min-height:100dvh;align-items:stretch}
+  .a-side{width:248px;flex:0 0 auto;background:var(--a-surface);border-right:1px solid var(--a-border);
+    padding:22px 16px;display:flex;flex-direction:column;gap:4px;position:sticky;top:0;height:100dvh;overflow-y:auto}
+  .a-side .a-logo{padding:2px 8px 18px}
+  .a-nav-btn{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:none;
+    border-radius:12px;padding:11px 14px;font-weight:600;font-size:14.5px;color:var(--a-muted);cursor:pointer;
+    overflow-wrap:anywhere}
+  .a-nav-btn:hover{background:var(--a-surface2);color:var(--a-text)}
+  .a-nav-btn.active{background:linear-gradient(135deg,rgba(99,102,241,.14),rgba(139,92,246,.14));color:var(--a-accent)}
+  .a-side-foot{margin-top:auto;padding-top:16px;border-top:1px solid var(--a-border);display:grid;gap:8px}
+  .a-main{flex:1 1 auto;min-width:0;padding:26px 28px 60px;max-width:1180px;width:100%;margin:0 auto}
+  .a-topbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+  .a-topbar h1{font-size:24px;margin:0;letter-spacing:-.02em;overflow-wrap:anywhere;flex:1 1 auto;min-width:0}
+  .a-badge{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 12px;font-size:12.5px;
+    font-weight:700;background:rgba(217,119,6,.14);color:var(--a-warn);border:1px solid rgba(217,119,6,.4)}
+  .a-badge-ok{background:rgba(5,150,105,.12);color:var(--a-ok);border-color:rgba(5,150,105,.4)}
+  .a-icon-btn{width:42px;height:42px;border-radius:12px;border:1px solid var(--a-border);background:var(--a-surface);
+    cursor:pointer;display:inline-flex;align-items:center;justify-content:center;font-size:17px;flex:0 0 auto}
+  .a-icon-btn:hover{background:var(--a-surface2)}
+  .a-warn-banner{display:flex;gap:12px;align-items:flex-start;background:rgba(217,119,6,.12);
+    border:1px solid rgba(217,119,6,.45);color:var(--a-text);border-radius:16px;padding:14px 18px;
+    margin-bottom:20px;font-size:14.5px;flex-wrap:wrap}
+  .a-warn-banner strong{color:var(--a-warn)}
+
+  .a-card{background:var(--a-surface);border:1px solid var(--a-border);border-radius:var(--a-radius);
+    box-shadow:var(--a-shadow-sm);padding:24px;margin-bottom:20px;min-width:0}
+  .a-card h2{margin:0 0 4px;font-size:18px;letter-spacing:-.01em}
+  .a-card h3{margin:22px 0 10px;font-size:15.5px}
+  .a-card .a-card-sub{color:var(--a-muted);font-size:13.5px;margin:0 0 18px}
+  .a-tab{display:none}
+  .a-tab.active{display:block;animation:aFade .25s ease}
+  @keyframes aFade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+  /* ---------- Dashboard ---------- */
+  .a-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:16px;margin-bottom:20px}
+  .a-stat{background:var(--a-surface);border:1px solid var(--a-border);border-radius:var(--a-radius);
+    box-shadow:var(--a-shadow-sm);padding:20px;min-width:0}
+  .a-stat .a-stat-label{color:var(--a-muted);font-size:13px;font-weight:600;margin-bottom:6px}
+  .a-stat .a-stat-num{font-size:32px;font-weight:800;letter-spacing:-.03em;line-height:1.1;overflow-wrap:anywhere}
+  .a-chart{display:flex;align-items:flex-end;gap:8px;height:190px;padding-top:14px;overflow-x:auto}
+  .a-chart-col{flex:1 1 0;min-width:44px;display:flex;flex-direction:column;align-items:center;gap:8px;height:100%}
+  .a-chart-bars{flex:1;display:flex;align-items:flex-end;gap:4px;width:100%;justify-content:center;min-height:0}
+  .a-bar{width:16px;max-width:42%;border-radius:6px 6px 2px 2px;min-height:3px;transition:height .5s ease}
+  .a-bar-addr{background:linear-gradient(180deg,var(--a-accent2),var(--a-accent))}
+  .a-bar-msg{background:var(--a-surface2);border:1px solid var(--a-border)}
+  .a-chart-label{font-size:11.5px;color:var(--a-muted);white-space:nowrap}
+  .a-legend{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--a-muted);margin-top:12px}
+  .a-legend span{display:inline-flex;align-items:center;gap:7px}
+  .a-dot{width:12px;height:12px;border-radius:4px;display:inline-block}
+  .a-top-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+  .a-top-list li{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
+    background:var(--a-surface2);border-radius:12px;padding:11px 16px;font-size:14.5px}
+  .a-top-list .a-top-domain{font-weight:700;overflow-wrap:anywhere;min-width:0}
+  .a-empty{color:var(--a-muted);font-size:14px;padding:14px 0}
+
+  /* ---------- Tabel ---------- */
+  .a-table-wrap{overflow-x:auto;max-width:100%;border:1px solid var(--a-border);border-radius:14px}
+  .a-table{border-collapse:collapse;width:100%;min-width:520px;font-size:14px}
+  .a-table th,.a-table td{padding:11px 14px;text-align:left;border-bottom:1px solid var(--a-border);
+    overflow-wrap:anywhere;vertical-align:top}
+  .a-table th{background:var(--a-surface2);font-size:12.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--a-muted)}
+  .a-table tr:last-child td{border-bottom:none}
+  .a-pill{display:inline-block;border-radius:999px;padding:2px 11px;font-size:12px;font-weight:700}
+  .a-pill-on{background:rgba(5,150,105,.13);color:var(--a-ok)}
+  .a-pill-off{background:rgba(100,116,139,.16);color:var(--a-muted)}
+  .a-row-actions{display:flex;gap:8px;flex-wrap:wrap}
+  .a-inline-form{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-start}
+  .a-inline-form .a-input{flex:1 1 220px;width:auto}
+  .a-inline-form .a-input-sm{flex:0 1 220px}
+
+  /* ---------- Toast & modal ---------- */
+  .a-toasts{position:fixed;right:16px;bottom:16px;z-index:90;display:grid;gap:10px;max-width:min(360px,calc(100vw - 32px))}
+  .a-toast{background:var(--a-surface);color:var(--a-text);border:1px solid var(--a-border);border-left:5px solid var(--a-accent);
+    border-radius:14px;box-shadow:var(--a-shadow);padding:13px 16px;font-size:14px;overflow-wrap:anywhere;
+    animation:aFade .25s ease}
+  .a-toast.ok{border-left-color:var(--a-ok)}
+  .a-toast.err{border-left-color:var(--a-danger)}
+  .a-modal-back{position:fixed;inset:0;background:rgba(15,23,42,.55);z-index:80;display:none;
+    align-items:center;justify-content:center;padding:16px;overflow-y:auto}
+  .a-modal-back.show{display:flex}
+  .a-modal{background:var(--a-surface);border-radius:22px;box-shadow:var(--a-shadow);width:100%;max-width:440px;
+    padding:26px;max-height:calc(100dvh - 32px);overflow-y:auto;margin:auto}
+  .a-modal h2{margin:0 0 8px;font-size:19px}
+  .a-modal p{color:var(--a-muted);margin:0 0 20px;font-size:14.5px;overflow-wrap:anywhere}
+  .a-modal .a-actions{justify-content:flex-end}
+
+  /* ---------- Responsif ---------- */
+  @media (max-width:860px){
+    .a-layout{flex-direction:column}
+    .a-side{width:100%;height:auto;position:static;border-right:none;border-bottom:1px solid var(--a-border);
+      padding:14px 14px 10px}
+    .a-side .a-logo{padding:0 4px 10px}
+    .a-nav{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;-webkit-overflow-scrolling:touch}
+    .a-nav-btn{width:auto;flex:0 0 auto;white-space:nowrap;padding:9px 14px}
+    .a-side-foot{margin-top:6px;padding-top:10px;display:flex;flex-wrap:wrap}
+    .a-side-foot .a-btn{flex:1 1 auto}
+    .a-main{padding:18px 14px 50px}
+    .a-card{padding:18px 16px}
+    .a-login-card{padding:26px 20px}
+    .a-topbar h1{font-size:20px}
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= LOGIN ================= -->
+<div id="loginView" class="a-login-wrap">
+  <div class="a-login-card">
+    <div class="a-logo">
+      <div class="a-logo-mark" aria-hidden="true">@</div>
+      <div class="a-logo-name">Panel Admin</div>
+    </div>
+    <p class="a-login-sub">Masuk untuk mengelola situs Temp Email Anda.</p>
+    <div id="loginError" class="a-login-error" role="alert"></div>
+    <form id="loginForm" autocomplete="on">
+      <div class="a-field">
+        <label for="loginUsername">Nama pengguna</label>
+        <input class="a-input" id="loginUsername" name="username" type="text" autocomplete="username" required>
+      </div>
+      <div class="a-field">
+        <label for="loginPassword">Kata sandi</label>
+        <input class="a-input" id="loginPassword" name="password" type="password" autocomplete="current-password" required>
+      </div>
+      <button class="a-btn a-btn-primary a-btn-block" id="loginBtn" type="submit">Masuk</button>
+    </form>
+    <div class="a-actions" style="justify-content:flex-end;margin-top:16px">
+      <button class="a-icon-btn" type="button" data-theme-toggle aria-label="Aktifkan mode malam" title="Mode terang / malam">◐</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= PANEL ================= -->
+<div id="appView" class="a-layout hidden">
+  <aside class="a-side">
+    <div class="a-logo">
+      <div class="a-logo-mark" aria-hidden="true">@</div>
+      <div class="a-logo-name" id="sideSiteName">Temp Email</div>
+    </div>
+    <nav class="a-nav" id="sideNav" aria-label="Menu panel admin">
+      <button class="a-nav-btn active" type="button" data-tab="dashboard">Dashboard</button>
+      <button class="a-nav-btn" type="button" data-tab="umum">Pengaturan Umum</button>
+      <button class="a-nav-btn" type="button" data-tab="domain">Domain &amp; IMAP</button>
+      <button class="a-nav-btn" type="button" data-tab="batas">Alamat &amp; Batas</button>
+      <button class="a-nav-btn" type="button" data-tab="tampilan">Tampilan, SEO &amp; Iklan</button>
+      <button class="a-nav-btn" type="button" data-tab="keamanan">Keamanan</button>
+      <button class="a-nav-btn" type="button" data-tab="log">Log Aktivitas</button>
+      <button class="a-nav-btn" type="button" data-tab="backup">Backup</button>
+    </nav>
+    <div class="a-side-foot">
+      <button class="a-btn a-btn-ghost a-btn-sm" type="button" data-theme-toggle>Mode terang / malam</button>
+      <button class="a-btn a-btn-ghost a-btn-sm" type="button" id="logoutBtn">Keluar</button>
+    </div>
+  </aside>
+
+  <main class="a-main">
+    <div class="a-topbar">
+      <h1 id="pageTitle">Dashboard</h1>
+      <span id="staticBadge" class="a-badge hidden">Mode Statis / Demo</span>
+      <span id="adminBadge" class="a-badge a-badge-ok hidden"></span>
+    </div>
+
+    <div id="defaultPassWarn" class="a-warn-banner hidden">
+      <span aria-hidden="true">⚠</span>
+      <span><strong>Ganti kata sandi bawaan.</strong> Anda masuk sebagai <b>admin</b>. Bila kata sandi masih
+      <b>admin123</b>, segera ganti di tab <b>Keamanan</b> agar panel tidak diambil alih orang lain.</span>
+    </div>
+
+    <!-- ===== Dashboard ===== -->
+    <section class="a-tab active" id="tab-dashboard">
+      <div class="a-stats">
+        <div class="a-stat"><div class="a-stat-label">Total alamat dibuat</div><div class="a-stat-num" id="statAddressesTotal">–</div></div>
+        <div class="a-stat"><div class="a-stat-label">Total pesan diterima</div><div class="a-stat-num" id="statMessagesTotal">–</div></div>
+        <div class="a-stat"><div class="a-stat-label">Alamat hari ini</div><div class="a-stat-num" id="statAddressesToday">–</div></div>
+        <div class="a-stat"><div class="a-stat-label">Pesan hari ini</div><div class="a-stat-num" id="statMessagesToday">–</div></div>
+      </div>
+      <div class="a-card">
+        <h2>Aktivitas 7 hari terakhir</h2>
+        <p class="a-card-sub">Jumlah alamat dibuat dan pesan diterima per hari.</p>
+        <div class="a-chart" id="chartBox"></div>
+        <div class="a-legend">
+          <span><i class="a-dot" style="background:linear-gradient(135deg,#6366f1,#8b5cf6)"></i>Alamat dibuat</span>
+          <span><i class="a-dot" style="background:var(--a-surface2);border:1px solid var(--a-border)"></i>Pesan diterima</span>
+        </div>
+      </div>
+      <div class="a-card">
+        <h2>Domain terpopuler</h2>
+        <p class="a-card-sub">Domain dengan alamat terbanyak.</p>
+        <ul class="a-top-list" id="topDomains"></ul>
+        <div class="a-actions" style="margin-top:16px">
+          <button class="a-btn a-btn-ghost a-btn-sm" type="button" id="refreshStatsBtn">Muat ulang statistik</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Pengaturan Umum ===== -->
+    <section class="a-tab" id="tab-umum">
+      <form class="a-card" id="formUmum">
+        <h2>Pengaturan umum</h2>
+        <p class="a-card-sub">Identitas situs yang tampil ke pengunjung.</p>
+        <div class="a-grid">
+          <div class="a-field">
+            <label for="f_site_name">Nama situs</label>
+            <input class="a-input" id="f_site_name" type="text" maxlength="120">
+          </div>
+          <div class="a-field">
+            <label for="f_logo_text">Teks logo</label>
+            <input class="a-input" id="f_logo_text" type="text" maxlength="80">
+          </div>
+        </div>
+        <div class="a-field">
+          <label for="f_tagline">Slogan (tagline)</label>
+          <input class="a-input" id="f_tagline" type="text" maxlength="200">
+        </div>
+        <div class="a-grid">
+          <div class="a-field">
+            <label for="f_accent_color">Warna aksen</label>
+            <div class="a-color-row">
+              <input type="color" id="f_accent_picker" value="#6366f1" aria-label="Pilih warna aksen">
+              <input class="a-input" id="f_accent_color" type="text" maxlength="9" placeholder="#6366f1">
+            </div>
+            <div class="a-hint">Warna utama tombol dan tautan di halaman depan.</div>
+          </div>
+          <div class="a-field">
+            <label class="a-check" for="f_maintenance">
+              <input type="checkbox" id="f_maintenance"> Mode perawatan (maintenance)
+            </label>
+            <div class="a-hint">Saat aktif, pengunjung melihat halaman perawatan.</div>
+          </div>
+        </div>
+        <div class="a-field">
+          <label for="f_announcement">Pengumuman</label>
+          <textarea class="a-textarea" id="f_announcement" maxlength="1000" placeholder="Kosongkan bila tidak ada pengumuman."></textarea>
+          <div class="a-hint">Tampil sebagai banner di halaman depan.</div>
+        </div>
+        <div class="a-field">
+          <label for="f_footer_text">Teks footer</label>
+          <textarea class="a-textarea" id="f_footer_text" maxlength="1000"></textarea>
+        </div>
+        <div class="a-actions">
+          <button class="a-btn a-btn-primary" type="submit">Simpan pengaturan umum</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ===== Domain & IMAP ===== -->
+    <section class="a-tab" id="tab-domain">
+      <div class="a-card">
+        <h2>Domain email</h2>
+        <p class="a-card-sub">Domain yang bisa dipilih pengunjung untuk alamat sementara. Arahkan DNS catch-all domain ke kotak surat IMAP di bawah.</p>
+        <form class="a-inline-form" id="domainAddForm" style="margin-bottom:18px">
+          <input class="a-input" id="domainNew" type="text" placeholder="contoh: mail.domainanda.com" autocomplete="off">
+          <button class="a-btn a-btn-primary" type="submit">Tambah domain</button>
+        </form>
+        <div class="a-table-wrap">
+          <table class="a-table">
+            <thead><tr><th>Domain</th><th>Status</th><th>Aksi</th></tr></thead>
+            <tbody id="domainsBody"></tbody>
+          </table>
+        </div>
+        <div class="a-empty hidden" id="domainsEmpty">Belum ada domain. Tambahkan domain pertama di atas.</div>
+      </div>
+
+      <form class="a-card" id="formImap">
+        <h2>Koneksi IMAP</h2>
+        <p class="a-card-sub">Kotak surat penampung semua pesan masuk (catch-all). Kata sandi tersimpan di server dan tidak ditampilkan kembali.</p>
+        <div class="a-grid">
+          <div class="a-field">
+            <label for="f_imap_host">Host IMAP</label>
+            <input class="a-input" id="f_imap_host" type="text" placeholder="mail.domainanda.com" autocomplete="off">
+          </div>
+          <div class="a-field">
+            <label for="f_imap_port">Port</label>
+            <input class="a-input" id="f_imap_port" type="number" min="1" max="65535">
+          </div>
+          <div class="a-field">
+            <label for="f_imap_encryption">Enkripsi</label>
+            <select class="a-select" id="f_imap_encryption">
+              <option value="ssl">SSL</option>
+              <option value="tls">TLS</option>
+              <option value="none">Tanpa enkripsi</option>
+            </select>
+          </div>
+          <div class="a-field">
+            <label for="f_imap_mailbox">Folder / mailbox</label>
+            <input class="a-input" id="f_imap_mailbox" type="text" placeholder="INBOX">
+          </div>
+          <div class="a-field">
+            <label for="f_imap_username">Nama pengguna IMAP</label>
+            <input class="a-input" id="f_imap_username" type="text" autocomplete="off">
+          </div>
+          <div class="a-field">
+            <label for="f_imap_password">Kata sandi IMAP</label>
+            <input class="a-input" id="f_imap_password" type="password" autocomplete="new-password"
+                   placeholder="Kosongkan / biarkan tersamar bila tidak diubah">
+          </div>
+        </div>
+        <div class="a-actions">
+          <button class="a-btn a-btn-primary" type="submit">Simpan IMAP</button>
+          <button class="a-btn a-btn-ghost" type="button" id="imapTestBtn">Tes koneksi</button>
+        </div>
+        <div class="a-hint" id="imapTestResult" style="margin-top:12px"></div>
+      </form>
+    </section>
+
+    <!-- ===== Alamat & Batas ===== -->
+    <section class="a-tab" id="tab-batas">
+      <form class="a-card" id="formBatas">
+        <h2>Alamat &amp; batas pemakaian</h2>
+        <p class="a-card-sub">Atur masa berlaku alamat dan batas anti-penyalahgunaan.</p>
+        <div class="a-grid">
+          <div class="a-field">
+            <label for="f_default_expiry_minutes">Masa berlaku bawaan (menit)</label>
+            <input class="a-input" id="f_default_expiry_minutes" type="number" min="1" max="10080">
+          </div>
+          <div class="a-field">
+            <label for="f_max_expiry_minutes">Masa berlaku maksimum (menit)</label>
+            <input class="a-input" id="f_max_expiry_minutes" type="number" min="1" max="43200">
+          </div>
+          <div class="a-field">
+            <label for="f_max_addresses_per_ip">Maks. alamat per IP</label>
+            <input class="a-input" id="f_max_addresses_per_ip" type="number" min="1" max="1000">
+          </div>
+          <div class="a-field">
+            <label for="f_rate_create_per_hour">Batas buat alamat per jam / IP</label>
+            <input class="a-input" id="f_rate_create_per_hour" type="number" min="1" max="10000">
+          </div>
+          <div class="a-field">
+            <label for="f_rate_poll_per_minute">Batas cek pesan per menit / IP</label>
+            <input class="a-input" id="f_rate_poll_per_minute" type="number" min="1" max="10000">
+          </div>
+          <div class="a-field">
+            <label for="f_cleanup_days">Hapus data lama setelah (hari)</label>
+            <input class="a-input" id="f_cleanup_days" type="number" min="1" max="365">
+          </div>
+          <div class="a-field">
+            <label for="f_max_attachment_mb">Maks. ukuran lampiran (MB)</label>
+            <input class="a-input" id="f_max_attachment_mb" type="number" min="1" max="100">
+          </div>
+          <div class="a-field">
+            <label class="a-check" for="f_allow_custom">
+              <input type="checkbox" id="f_allow_custom"> Izinkan nama alamat pilihan sendiri
+            </label>
+            <label class="a-check" for="f_allow_attachments">
+              <input type="checkbox" id="f_allow_attachments"> Izinkan lampiran pesan
+            </label>
+          </div>
+        </div>
+        <div class="a-field">
+          <label for="f_banned_words">Kata terlarang untuk nama alamat</label>
+          <textarea class="a-textarea" id="f_banned_words" placeholder="admin, root, support"></textarea>
+          <div class="a-hint">Pisahkan dengan koma. Nama alamat yang mengandung kata ini ditolak.</div>
+        </div>
+        <div class="a-actions">
+          <button class="a-btn a-btn-primary" type="submit">Simpan batas</button>
+          <button class="a-btn a-btn-ghost" type="button" id="cleanupBtn">Bersihkan alamat kedaluwarsa</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ===== Tampilan, SEO & Iklan ===== -->
+    <section class="a-tab" id="tab-tampilan">
+      <form class="a-card" id="formTampilan">
+        <h2>Tampilan, SEO &amp; iklan</h2>
+        <p class="a-card-sub">Meta halaman depan dan slot kode iklan. Kode iklan ditempel apa adanya, jadi hanya tempel kode dari jaringan iklan tepercaya.</p>
+        <div class="a-field">
+          <label for="f_seo_title">Judul SEO</label>
+          <input class="a-input" id="f_seo_title" type="text" maxlength="200">
+        </div>
+        <div class="a-field">
+          <label for="f_seo_description">Deskripsi SEO</label>
+          <textarea class="a-textarea" id="f_seo_description" maxlength="500"></textarea>
+        </div>
+        <div class="a-field">
+          <label for="f_og_image">URL gambar OG (pratinjau tautan)</label>
+          <input class="a-input" id="f_og_image" type="url" placeholder="https://domainanda.com/og.png">
+        </div>
+        <div class="a-field">
+          <label for="f_ad_header">Kode iklan — header</label>
+          <textarea class="a-textarea" id="f_ad_header" spellcheck="false" placeholder="Tempel kode HTML iklan di sini"></textarea>
+        </div>
+        <div class="a-field">
+          <label for="f_ad_sidebar">Kode iklan — sidebar</label>
+          <textarea class="a-textarea" id="f_ad_sidebar" spellcheck="false" placeholder="Tempel kode HTML iklan di sini"></textarea>
+        </div>
+        <div class="a-field">
+          <label for="f_ad_footer">Kode iklan — footer</label>
+          <textarea class="a-textarea" id="f_ad_footer" spellcheck="false" placeholder="Tempel kode HTML iklan di sini"></textarea>
+        </div>
+        <div class="a-actions">
+          <button class="a-btn a-btn-primary" type="submit">Simpan tampilan &amp; iklan</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ===== Keamanan ===== -->
+    <section class="a-tab" id="tab-keamanan">
+      <div class="a-card">
+        <h2>IP terblokir</h2>
+        <p class="a-card-sub">Alamat IP dalam daftar ini tidak bisa membuat alamat atau membaca pesan.</p>
+        <form class="a-inline-form" id="blockedAddForm" style="margin-bottom:18px">
+          <input class="a-input" id="blockedNewIp" type="text" placeholder="Alamat IP, contoh 203.0.113.10" autocomplete="off">
+          <input class="a-input a-input-sm" id="blockedNewReason" type="text" placeholder="Alasan (opsional)">
+          <button class="a-btn a-btn-primary" type="submit">Blokir IP</button>
+        </form>
+        <div class="a-table-wrap">
+          <table class="a-table">
+            <thead><tr><th>IP</th><th>Alasan</th><th>Sejak</th><th>Aksi</th></tr></thead>
+            <tbody id="blockedBody"></tbody>
+          </table>
+        </div>
+        <div class="a-empty hidden" id="blockedEmpty">Tidak ada IP terblokir.</div>
+      </div>
+
+      <form class="a-card" id="formChangePassword">
+        <h2>Ganti kata sandi saya</h2>
+        <p class="a-card-sub">Gunakan kata sandi kuat yang tidak dipakai di tempat lain.</p>
+        <div class="a-grid">
+          <div class="a-field">
+            <label for="cpCurrent">Kata sandi saat ini</label>
+            <input class="a-input" id="cpCurrent" type="password" autocomplete="current-password" required>
+          </div>
+          <div class="a-field">
+            <label for="cpNew">Kata sandi baru</label>
+            <input class="a-input" id="cpNew" type="password" autocomplete="new-password" required minlength="8">
+            <div class="a-hint">Minimal 8 karakter.</div>
+          </div>
+          <div class="a-field">
+            <label for="cpConfirm">Ulangi kata sandi baru</label>
+            <input class="a-input" id="cpConfirm" type="password" autocomplete="new-password" required>
+          </div>
+        </div>
+        <div class="a-actions">
+          <button class="a-btn a-btn-primary" type="submit">Ganti kata sandi</button>
+        </div>
+      </form>
+
+      <div class="a-card">
+        <h2>Kelola admin</h2>
+        <p class="a-card-sub">Admin lain yang bisa masuk ke panel ini.</p>
+        <form class="a-inline-form" id="adminAddForm" style="margin-bottom:18px">
+          <input class="a-input" id="adminNewUsername" type="text" placeholder="Nama pengguna baru" autocomplete="off">
+          <input class="a-input" id="adminNewPassword" type="password" placeholder="Kata sandi (min. 8 karakter)" autocomplete="new-password">
+          <button class="a-btn a-btn-primary" type="submit">Tambah admin</button>
+        </form>
+        <div class="a-table-wrap">
+          <table class="a-table">
+            <thead><tr><th>Nama pengguna</th><th>Dibuat</th><th>Aksi</th></tr></thead>
+            <tbody id="adminsBody"></tbody>
+          </table>
+        </div>
+        <div class="a-empty hidden" id="adminsEmpty">Belum ada data admin.</div>
+      </div>
+
+      <div class="a-card">
+        <h2>Status installer</h2>
+        <p class="a-card-sub">Installer terkunci setelah instalasi selesai agar tidak bisa dijalankan ulang orang lain.</p>
+        <div id="installerStatusBox" class="a-empty">Memuat status…</div>
+        <div class="a-actions" style="margin-top:14px">
+          <button class="a-btn a-btn-ghost" type="button" id="installerRelockBtn">Kunci ulang installer</button>
+          <button class="a-btn a-btn-danger" type="button" id="installerUnlockBtn">Buka kunci installer</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Log ===== -->
+    <section class="a-tab" id="tab-log">
+      <div class="a-card">
+        <h2>Log aktivitas</h2>
+        <p class="a-card-sub">Catatan tindakan penting di panel dan situs.</p>
+        <div class="a-table-wrap">
+          <table class="a-table">
+            <thead><tr><th>Waktu</th><th>Tindakan</th><th>Rincian</th></tr></thead>
+            <tbody id="logsBody"></tbody>
+          </table>
+        </div>
+        <div class="a-empty hidden" id="logsEmpty">Belum ada catatan log.</div>
+        <div class="a-actions" style="margin-top:16px">
+          <button class="a-btn a-btn-ghost a-btn-sm" type="button" id="refreshLogsBtn">Muat ulang log</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Backup ===== -->
+    <section class="a-tab" id="tab-backup">
+      <div class="a-card">
+        <h2>Ekspor pengaturan</h2>
+        <p class="a-card-sub">Unduh semua pengaturan sebagai berkas JSON. Kata sandi IMAP tidak ikut diekspor (tersamar), jadi setelah impor periksa lagi isian IMAP.</p>
+        <div class="a-actions">
+          <button class="a-btn a-btn-primary" type="button" id="exportBtn">Unduh backup JSON</button>
+        </div>
+      </div>
+      <div class="a-card">
+        <h2>Impor pengaturan</h2>
+        <p class="a-card-sub">Pulihkan pengaturan dari berkas backup. Pengaturan saat ini akan ditimpa.</p>
+        <div class="a-field">
+          <label for="importFile">Berkas JSON</label>
+          <input class="a-input" id="importFile" type="file" accept=".json,application/json">
+        </div>
+        <div class="a-field">
+          <label for="importPaste">atau tempel isi JSON</label>
+          <textarea class="a-textarea" id="importPaste" spellcheck="false" placeholder='{"site_name":"Temp Email", …}'></textarea>
+        </div>
+        <div class="a-actions">
+          <button class="a-btn a-btn-primary" type="button" id="importBtn">Impor pengaturan</button>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- ================= Modal konfirmasi ================= -->
+<div class="a-modal-back" id="confirmBack" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+  <div class="a-modal">
+    <h2 id="confirmTitle">Yakin?</h2>
+    <p id="confirmText"></p>
+    <div class="a-actions">
+      <button class="a-btn a-btn-ghost" type="button" id="confirmCancel">Batal</button>
+      <button class="a-btn a-btn-primary" type="button" id="confirmOk">Ya, lanjutkan</button>
+    </div>
+  </div>
+</div>
+
+<div class="a-toasts" id="toasts" aria-live="polite"></div>
+
+<script src="js/admin.js"></script>
+</body>
+</html>

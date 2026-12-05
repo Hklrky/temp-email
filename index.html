@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title id="pageTitle">Surel Kilat — Email Sementara Gratis</title>
+<meta name="description" id="metaDescription" content="Buat alamat email sementara dalam hitungan detik. Terima email verifikasi tanpa membagikan alamat email pribadi Anda.">
+<meta name="theme-color" content="#6366f1">
+<meta property="og:type" content="website">
+<meta property="og:title" id="ogTitle" content="Surel Kilat — Email Sementara Gratis">
+<meta property="og:description" id="ogDescription" content="Alamat email sementara sekali pakai untuk pendaftaran, verifikasi, dan uji coba.">
+<meta property="og:image" id="ogImage" content="">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%236366f1'/%3E%3Cstop offset='1' stop-color='%238b5cf6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Crect x='12' y='20' width='40' height='26' rx='4' fill='none' stroke='white' stroke-width='4'/%3E%3Cpath d='M14 23l18 13 18-13' fill='none' stroke='white' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="manifest" href="manifest.webmanifest">
+<script src="js/theme.js"></script>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <button type="button" class="logo" id="logoBtn" aria-label="Beranda">
+      <span class="logo-mark" id="logoMark">SK</span>
+      <span class="logo-text"><span id="siteName">Surel Kilat</span><span class="logo-sub">Email Sementara</span></span>
+    </button>
+    <nav class="main-nav" aria-label="Navigasi utama">
+      <a href="#kotak-masuk">Kotak Masuk</a>
+      <a href="#fitur">Fitur</a>
+      <a href="#faq">Tanya Jawab</a>
+      <a href="help.html">Bantuan</a>
+    </nav>
+    <button type="button" class="icon-btn" data-theme-toggle aria-label="Aktifkan mode malam" aria-pressed="false">
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="announcement" id="announcementBanner" hidden></div>
+  <div class="maintenance" id="maintenanceBanner" hidden>
+    <strong>Sedang dalam perawatan</strong>
+    Layanan sementara tidak tersedia. Silakan kembali lagi beberapa saat lagi.
+  </div>
+  <div class="ad-slot" id="adHeader" hidden><span class="ad-label">Iklan</span><div id="adHeaderContent"></div></div>
+
+  <section class="hero">
+    <span class="hero-badge"><span class="pulse-dot"></span> Tanpa daftar &middot; Tanpa kata sandi &middot; Langsung pakai</span>
+    <h1>Email sementara,<br><span class="grad-text">sekali pakai, bebas spam.</span></h1>
+    <p id="taglineEl">Buat alamat email dalam hitungan detik untuk pendaftaran dan verifikasi, tanpa membagikan alamat email pribadi Anda.</p>
+    <div><span class="demo-badge" id="demoBadge" hidden>MODE DEMO — data contoh, bukan email sungguhan</span></div>
+  </section>
+
+  <section class="card address-card" aria-label="Alamat email sementara Anda">
+    <div class="address-label">Alamat email Anda <span class="tag tag-demo" id="demoTag" hidden>DEMO</span></div>
+    <div class="address-row">
+      <div class="address-box">
+        <span class="address-value" id="currentAddress">Membuat alamat…</span>
+        <button type="button" class="fav-btn" id="favCurrentBtn" aria-label="Tandai alamat ini sebagai favorit" aria-pressed="false">&#9734;</button>
+      </div>
+      <button type="button" class="btn btn-primary" id="copyBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        Salin
+      </button>
+    </div>
+    <div class="action-row">
+      <button type="button" class="btn btn-soft" id="newAddressBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg>
+        Alamat Baru
+      </button>
+      <button type="button" class="btn" id="qrBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM21 14v.01M14 21v.01M18 18h3v3h-3z"/></svg>
+        Kode QR
+      </button>
+      <button type="button" class="btn" id="shareBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>
+        Bagikan
+      </button>
+    </div>
+    <div class="expiry-row">
+      <div class="expiry-info">
+        <div class="expiry-sub">Masa berlaku tersisa</div>
+        <div class="expiry-count" id="expiryCountdown">--:--</div>
+        <div class="progress" aria-hidden="true"><div class="progress-bar" id="expiryBar"></div></div>
+      </div>
+      <div class="extend-group" aria-label="Perpanjang masa berlaku">
+        <span>Perpanjang:</span>
+        <button type="button" class="btn btn-sm btn-soft" data-extend="10">+10 mnt</button>
+        <button type="button" class="btn btn-sm btn-soft" data-extend="30">+30 mnt</button>
+        <button type="button" class="btn btn-sm btn-soft" data-extend="60">+60 mnt</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" id="customCard" style="margin-top:20px" aria-label="Buat alamat pilihan sendiri">
+    <h2>Buat alamat pilihan sendiri</h2>
+    <p class="hint">Pilih nama dan domain yang mudah diingat, lalu tentukan masa berlakunya.</p>
+    <form id="customForm" novalidate>
+      <div class="custom-grid">
+        <div class="field">
+          <label for="customUsername">Nama pengguna</label>
+          <div class="at-domain">
+            <input class="input" id="customUsername" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="nama.anda" maxlength="30">
+            <select class="input" id="customDomain" aria-label="Pilihan domain"></select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="expirySelect">Masa berlaku</label>
+          <select class="input" id="expirySelect"></select>
+        </div>
+        <div class="field">
+          <label aria-hidden="true">&nbsp;</label>
+          <button type="submit" class="btn btn-primary" id="createCustomBtn" style="width:100%">Buat Alamat Ini</button>
+        </div>
+      </div>
+      <p class="form-error" id="customError" hidden></p>
+    </form>
+  </section>
+
+  <div class="layout">
+    <div class="stack">
+      <section class="card" id="kotak-masuk" aria-label="Kotak masuk">
+        <div class="inbox-head">
+          <h2>Kotak Masuk</h2>
+          <span class="unread-badge" id="unreadBadge" hidden>0</span>
+          <span class="checking" id="checkingIndicator"><span class="spinner"></span> Memeriksa email baru…</span>
+          <span style="margin-left:auto;display:flex;gap:8px;flex-wrap:wrap">
+            <button type="button" class="btn btn-sm btn-soft" id="refreshBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg>
+              Perbarui
+            </button>
+            <button type="button" class="btn btn-sm btn-danger" id="deleteAllBtn">Hapus Semua</button>
+          </span>
+        </div>
+        <div class="inbox-tools">
+          <div class="search-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+            <input class="input" id="inboxSearch" type="search" placeholder="Cari pengirim atau subjek…" aria-label="Cari di kotak masuk">
+          </div>
+          <div class="filter-group" role="group" aria-label="Saring email">
+            <button type="button" class="chip active" data-filter="all">Semua</button>
+            <button type="button" class="chip" data-filter="unread">Belum Dibaca</button>
+            <button type="button" class="chip" data-filter="read">Sudah Dibaca</button>
+          </div>
+          <select class="input" id="sortSelect" aria-label="Urutkan email" style="flex:0 1 180px;width:auto">
+            <option value="new">Terbaru dulu</option>
+            <option value="old">Terlama dulu</option>
+          </select>
+        </div>
+        <div class="toggle-row">
+          <label><span class="switch"><input type="checkbox" id="notifToggle"><span class="switch-track"></span></span> Notifikasi browser</label>
+          <label><span class="switch"><input type="checkbox" id="soundToggle"><span class="switch-track"></span></span> Bunyi saat email masuk</label>
+        </div>
+        <div class="skeleton" id="inboxSkeleton" aria-label="Memuat kotak masuk">
+          <div class="skel"></div><div class="skel"></div><div class="skel"></div>
+        </div>
+        <div class="mail-list" id="inboxList"></div>
+        <div class="empty-state" id="emptyState" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5.1L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.7 4H7.3a2 2 0 0 0-1.8 1.1z"/></svg>
+          <strong id="emptyTitle">Belum ada email</strong>
+          <span id="emptyText">Email yang dikirim ke alamat Anda akan muncul di sini secara otomatis.</span>
+        </div>
+      </section>
+
+      <div class="ad-slot" id="adSidebar" hidden><span class="ad-label">Iklan</span><div id="adSidebarContent"></div></div>
+    </div>
+
+    <aside class="side-stack">
+      <section class="card" aria-label="Statistik">
+        <h2>Statistik Anda</h2>
+        <p class="hint">Tersimpan hanya di peramban ini.</p>
+        <div class="stat-grid">
+          <div class="stat-box"><div class="stat-num" id="statCreated">0</div><div class="stat-label">Alamat dibuat</div></div>
+          <div class="stat-box"><div class="stat-num" id="statReceived">0</div><div class="stat-label">Email diterima</div></div>
+        </div>
+        <div id="publicStats" hidden>
+          <p class="hint" style="margin:16px 0 10px">Statistik layanan</p>
+          <div class="stat-grid">
+            <div class="stat-box"><div class="stat-num" id="statPublicAddresses">0</div><div class="stat-label">Total alamat</div></div>
+            <div class="stat-box"><div class="stat-num" id="statPublicMessages">0</div><div class="stat-label">Total email</div></div>
+            <div class="stat-box"><div class="stat-num" id="statPublicDomains">0</div><div class="stat-label">Domain aktif</div></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" aria-label="Alamat favorit">
+        <h2>Favorit</h2>
+        <p class="hint">Alamat berbintang tersimpan di peramban ini.</p>
+        <div class="history-list" id="favoritesList"></div>
+        <p class="mini-empty" id="favoritesEmpty">Belum ada favorit. Ketuk bintang pada alamat untuk menyimpannya.</p>
+      </section>
+
+      <section class="card" aria-label="Riwayat alamat">
+        <div class="card-head-row">
+          <h2>Riwayat Alamat</h2>
+          <button type="button" class="btn btn-sm btn-danger" id="clearHistoryBtn">Hapus Riwayat</button>
+        </div>
+        <div class="history-list" id="historyList"></div>
+        <p class="mini-empty" id="historyEmpty">Riwayat alamat Anda akan tampil di sini.</p>
+      </section>
+    </aside>
+  </div>
+
+  <section id="fitur">
+    <h2 class="section-title">Kenapa memakai email sementara?</h2>
+    <p class="section-sub">Lindungi kotak masuk utama Anda dari spam, iklan, dan kebocoran data.</p>
+    <div class="features">
+      <div class="feature">
+        <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg></div>
+        <h3>Bebas spam</h3>
+        <p>Gunakan alamat sekali pakai untuk pendaftaran dan unduhan, lalu biarkan alamat itu kedaluwarsa sendiri.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg></div>
+        <h3>Langsung aktif</h3>
+        <p>Tidak perlu mendaftar atau membuat kata sandi. Alamat dibuat otomatis begitu halaman dibuka.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
+        <h3>Masa berlaku fleksibel</h3>
+        <p>Atur lama alamat aktif dan perpanjang kapan pun selama Anda masih membutuhkannya.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></div>
+        <h3>Kotak masuk langsung</h3>
+        <p>Email masuk tampil otomatis tanpa memuat ulang halaman, lengkap dengan lampiran yang bisa diunduh.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM21 14v.01M14 21v.01M18 18h3v3h-3z"/></svg></div>
+        <h3>Bagikan dengan mudah</h3>
+        <p>Salin alamat, tampilkan kode QR, atau bagikan langsung ke aplikasi lain dari ponsel Anda.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg></div>
+        <h3>Nyaman di mata</h3>
+        <p>Mode malam mengikuti pengaturan perangkat dan bisa diganti kapan saja dengan satu ketukan.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <h2 class="section-title">Tanya Jawab</h2>
+    <p class="section-sub">Hal-hal yang paling sering ditanyakan tentang email sementara.</p>
+    <div class="faq" id="faqList">
+      <div class="faq-item">
+        <button type="button" class="faq-q" aria-expanded="false"><span>Apa itu email sementara?</span><svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="faq-a">Email sementara adalah alamat email sekali pakai yang aktif dalam jangka waktu terbatas. Alamat ini dapat menerima email seperti alamat biasa, lalu otomatis kedaluwarsa beserta isinya setelah masa berlakunya habis.</div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-q" aria-expanded="false"><span>Apakah layanan ini gratis dan perlu mendaftar?</span><svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="faq-a">Gratis dan tanpa pendaftaran. Alamat dibuat otomatis saat halaman dibuka, dan Anda bisa langsung memakainya untuk menerima email verifikasi atau tautan aktivasi.</div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-q" aria-expanded="false"><span>Berapa lama alamat saya aktif?</span><svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="faq-a">Masa berlaku awal ditampilkan pada hitung mundur di kartu alamat. Anda dapat memperpanjangnya dengan tombol +10, +30, atau +60 menit selama belum melewati batas maksimum yang ditetapkan layanan.</div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-q" aria-expanded="false"><span>Bolehkah memakai alamat ini untuk akun penting?</span><svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="faq-a">Tidak disarankan. Alamat sementara tidak dilindungi kata sandi dan akan kedaluwarsa, sehingga tidak cocok untuk perbankan, akun utama, atau pemulihan kata sandi penting. Gunakan hanya untuk uji coba dan pendaftaran sekali pakai.</div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-q" aria-expanded="false"><span>Mengapa email yang saya tunggu belum muncul?</span><svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="faq-a">Kotak masuk diperiksa otomatis setiap 10 detik. Jika belum muncul, ketuk tombol Perbarui, periksa kembali ejaan alamat yang Anda berikan ke pengirim, dan pastikan masa berlaku alamat belum habis. Beberapa layanan juga menolak alamat email sementara.</div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-q" aria-expanded="false"><span>Apakah saya bisa membuat alamat dengan nama sendiri?</span><svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="faq-a">Bisa, selama fitur alamat pilihan diaktifkan pengelola layanan. Isi nama pengguna, pilih domain, tentukan masa berlaku, lalu ketuk Buat Alamat Ini. Nama yang sudah dipakai pihak lain mungkin tidak tersedia.</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="ad-slot" id="adFooter" hidden><span class="ad-label">Iklan</span><div id="adFooterContent"></div></div>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p id="footerText">Surel Kilat — alamat email sementara untuk pendaftaran dan verifikasi tanpa spam.</p>
+    <nav class="footer-links" aria-label="Tautan bawah">
+      <a href="privacy.html">Kebijakan Privasi</a>
+      <a href="terms.html">Syarat Layanan</a>
+      <a href="help.html">Bantuan</a>
+    </nav>
+  </div>
+</footer>
+
+<div class="modal-backdrop" id="qrModal" hidden>
+  <div class="modal qr-box" role="dialog" aria-modal="true" aria-labelledby="qrTitle">
+    <div class="modal-head"><h2 id="qrTitle">Kode QR Alamat</h2>
+      <button type="button" class="icon-btn" id="qrClose" aria-label="Tutup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+    </div>
+    <p class="hint" style="color:var(--muted)">Pindai untuk menyalin alamat ini di perangkat lain.</p>
+    <img id="qrImg" alt="Kode QR alamat email sementara" width="220" height="220">
+    <p class="qr-addr" id="qrAddress"></p>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-primary" id="qrCopyBtn">Salin Alamat</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="messageModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="msgSubject">
+    <div class="modal-head"><h2 id="msgSubject">Memuat…</h2>
+      <button type="button" class="icon-btn" id="msgClose" aria-label="Tutup email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+    </div>
+    <p class="msg-from" id="msgFrom"></p>
+    <p class="msg-from" id="msgTime"></p>
+    <div class="msg-tabs" role="group" aria-label="Tampilan isi email">
+      <button type="button" class="chip active" data-tab="html">Tampilan HTML</button>
+      <button type="button" class="chip" data-tab="text">Teks Biasa</button>
+    </div>
+    <iframe class="msg-frame" id="msgHtmlFrame" sandbox="" title="Isi email dalam format HTML"></iframe>
+    <pre class="msg-text" id="msgText" hidden></pre>
+    <div class="attach-list" id="attachmentsList"></div>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-soft" id="msgToggleReadBtn">Tandai Belum Dibaca</button>
+      <button type="button" class="btn btn-danger" id="msgDeleteBtn">Hapus Email Ini</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="confirmModal" hidden>
+  <div class="modal" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle" style="width:min(440px,100%)">
+    <div class="modal-head"><h2 id="confirmTitle">Yakin?</h2></div>
+    <p id="confirmText" style="color:var(--muted)"></p>
+    <div class="modal-actions">
+      <button type="button" class="btn" id="confirmNo">Batal</button>
+      <button type="button" class="btn btn-danger" id="confirmYes">Ya, Lanjutkan</button>
+    </div>
+  </div>
+</div>
+
+<button type="button" class="back-top" id="backToTop" aria-label="Kembali ke atas">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+<div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
+
+<script src="js/app.js"></script>
+</body>
+</html>

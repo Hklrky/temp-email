@@ -1,0 +1,9 @@
+# Temp Email — Folder php/: hanya config.php yang ditolak.
+# api.php dan admin-api.php harus tetap dapat diakses.
+<FilesMatch "^config\.php$">
+  Require all denied
+</FilesMatch>
+<FilesMatch "^(db|security|imap|config\.example)\.php$">
+  Require all denied
+</FilesMatch>
+Options -Indexes

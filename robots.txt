@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /php/
+Disallow: /install/
+
+Sitemap: https://example.com/sitemap.xml
